@@ -9,6 +9,7 @@ import { useWorkspace } from "../store/workspace";
 import { Button, Field, Modal } from "./ui";
 
 const terminals = new Map<string, Terminal>();
+const emptyProfiles: TerminalProfile[] = [];
 
 function profileIcon(kind: ShellKind, size = 14) {
   if (kind === "claude") return <Bot size={size} />;
@@ -145,7 +146,7 @@ function ProfileDialog({ existing, sessionId, onClose }: { existing?: TerminalPr
 export function TerminalWorkspace() {
   const tabs = useWorkspace((state) => state.terminalTabs);
   const activeTerminalId = useWorkspace((state) => state.activeTerminalId);
-  const profiles = useWorkspace((state) => state.appState?.terminalProfiles ?? []);
+  const profiles = useWorkspace((state) => state.appState?.terminalProfiles ?? emptyProfiles);
   const activeSessionId = useWorkspace((state) => state.activeSessionId);
   const startTerminal = useWorkspace((state) => state.startTerminal);
   const closeTerminal = useWorkspace((state) => state.closeTerminal);

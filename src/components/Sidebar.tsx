@@ -23,8 +23,10 @@ interface SidebarProps {
   onCreateSession: (project: Project) => void;
 }
 
+const emptyProjects: Project[] = [];
+
 export function Sidebar({ onImport, onCreateSession }: SidebarProps) {
-  const projects = useWorkspace((state) => state.appState?.projects ?? []);
+  const projects = useWorkspace((state) => state.appState?.projects ?? emptyProjects);
   const activeProjectId = useWorkspace((state) => state.activeProjectId);
   const activeSessionId = useWorkspace((state) => state.activeSessionId);
   const selectProject = useWorkspace((state) => state.selectProject);
